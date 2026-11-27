@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* -------------------------------------------------------------------------- */
+/*  TIPSES design tokens                                                      */
+/*  Source: Claude Design handoff "TIPSES Homepage Concept" (HTML prototypes) */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  /* Brand palette — exact hex values from the prototypes */
+  --color-rose: #cb2957; /* primary brand accent (CTAs, eyebrows, dots) */
+  --color-blush: #edafb8; /* accent on dark surfaces, selection */
+  --color-blush-50: #fdf1f3; /* soft pink panel (hero) */
+  --color-wine: #8a1f3d; /* text on blush surfaces, placeholder notes */
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-mist: #eeeeee; /* light grey section / chip background */
+  --color-line: #dddddd; /* hairlines, input borders, image skeleton */
+
+  /* Neutral text ramp used across the prototypes */
+  --color-gray-950: #141414;
+  --color-gray-900: #222222;
+  --color-gray-800: #333333;
+  --color-gray-700: #444444;
+  --color-gray-600: #555555;
+  --color-gray-500: #777777;
+  --color-gray-400: #999999;
+
+  /* Radii */
+  --radius-field: 14px;
+  --radius-tile: 20px;
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --radius-media: 32px;
+  --radius-band: 36px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Shadows */
+  --shadow-card-hover: 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+  --shadow-menu: 0 30px 60px -28px rgba(0, 0, 0, 0.3);
+  --shadow-dropdown: 0 24px 48px -24px rgba(0, 0, 0, 0.28);
+  --shadow-header: 0 6px 24px -18px rgba(0, 0, 0, 0.35);
+  --shadow-rose-glow: 0 10px 24px -10px rgba(203, 41, 87, 0.7);
+}
+
+/* Fonts come from next/font variables set on <html> (see src/lib/fonts.ts) */
+@theme inline {
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-heading: var(--font-display);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* shadcn semantic variables mapped onto the brand palette */
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #eeeeee;
+  --secondary-foreground: #000000;
+  --muted: #eeeeee;
+  --muted-foreground: #555555;
+  --accent: #eeeeee;
+  --accent-foreground: #000000;
+  --brand: #cb2957;
+  --brand-foreground: #ffffff;
+  --destructive: #cb2957;
+  --border: #dddddd;
+  --input: #dddddd;
+  --ring: #000000;
+  --radius: 14px;
+}
+
+/*
+ * Dark tokens are wired but the site is forced to light (ThemeProvider
+ * forcedTheme="light") until a dark design exists. TODO: design review.
+ */
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #141414;
+  --card-foreground: #ffffff;
+  --popover: #141414;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #222222;
+  --secondary-foreground: #ffffff;
+  --muted: #222222;
+  --muted-foreground: #999999;
+  --accent: #222222;
+  --accent-foreground: #ffffff;
+  --brand: #cb2957;
+  --brand-foreground: #ffffff;
+  --destructive: #edafb8;
+  --border: #333333;
+  --input: #444444;
+  --ring: #ffffff;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Repeated styles as utilities                                              */
+/* -------------------------------------------------------------------------- */
+
+/* Page container: 1360px max, fluid gutter */
+@utility site-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Intrinsic responsive grids: grid-fit-480 => repeat(auto-fit, minmax(min(100%,480px),1fr)) */
+@utility grid-fit-* {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(--value(integer) * 1px)), 1fr));
+}
+@utility grid-fill-* {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(--value(integer) * 1px)), 1fr));
+}
+
+/* Section vertical rhythm */
+@utility section-y {
+  padding-block: clamp(72px, 9vw, 140px);
+}
+@utility section-y-md {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+@utility section-y-sm {
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+/* Eyebrow label: 13px / 600 / .12em / uppercase */
+@utility eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Display type scale (Bricolage Grotesque) */
+@utility text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 6.6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 7vw, 108px);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+@utility text-h2-xl {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.6vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+@utility text-h2-lg {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.4vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+@utility text-statement {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+@utility text-lead {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.6;
+}
+
+/* Scroll-reveal (see components/site/reveal.tsx) */
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    /* Prototype relies on the browser default, not Tailwind's preflight 1.5 */
+    line-height: normal;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: #000;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
