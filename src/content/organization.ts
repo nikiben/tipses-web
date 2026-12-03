@@ -8,7 +8,7 @@ export const organization: Organization = {
   name: "TIPSES Upskilling Inc.",
   email: "skill@tipses.ca",
   // PLACEHOLDER: confirm with client — phone number looks like a dummy value.
-  phone: { display: "+1 800 123-456", tel: "+1800123456" },
+  phone: { display: "(+1) 647-709-0452", tel: "+16477090452" },
   address: { locality: "Toronto", region: "Ontario", country: "Canada" },
   // PLACEHOLDER: confirm with client — social profile URLs.
   socials: [
